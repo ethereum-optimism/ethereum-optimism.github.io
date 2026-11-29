@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32" fill="none">
+  <circle cx="16" cy="16" r="16" fill="#ffffff"/>
+  <!-- Padlock Shackle -->
+  <path d="M11.65 9.1V6.95C11.65 4.25 13.42 2.2 15.85 2.2C18.28 2.2 20.05 4.25 20.05 6.95V9.55L18.42 9.05V6.95C18.42 5.15 17.32 3.85 15.85 3.85C14.38 3.85 13.28 5.15 13.28 6.95V9.1H11.65Z" fill="#1c6a54"/>
+  <!-- Main B Body with Speech Tail & Transparent D-Cutouts -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.4 9.75H17.35C20.9 9.75 23.15 11.7 23.15 14.55C23.15 16.35 22.25 17.65 20.9 18.35C22.6 19.15 23.75 20.65 23.75 22.85C23.75 26.0 21.35 28.05 17.55 28.05H15.75L13.15 30.5V28.05H9.4V9.75ZM13.15 13.3V16.95H17.0C18.35 16.95 19.25 16.25 19.25 15.12C19.25 14.0 18.35 13.3 17.0 13.3H13.15ZM13.15 20.45V24.5H17.35C18.85 24.5 19.85 23.7 19.85 22.48C19.85 21.25 18.85 20.45 17.35 20.45H13.15Z" fill="#1c6a54"/>
+  <!-- Internal Circuit Traces -->
+  <path d="M11.3 11.5V26.25" stroke="#ffffff" stroke-width="0.65" stroke-linecap="round"/>
+  <path d="M11.3 11.5H17.2C19.6 11.5 21.2 12.9 21.2 15.05C21.2 17.2 19.55 18.65 17.15 18.65H14.65" stroke="#ffffff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.15 18.65C19.85 18.65 21.75 20.25 21.75 22.55C21.75 24.85 19.95 26.25 17.35 26.25H11.3" stroke="#ffffff" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.3 18.75L13.25 16.8" stroke="#ffffff" stroke-width="0.65" stroke-linecap="round"/>
+  <!-- Circuit Nodes -->
+  <circle cx="11.3" cy="11.5" r="0.88" fill="#ffffff"/>
+  <circle cx="11.3" cy="18.75" r="0.88" fill="#ffffff"/>
+  <circle cx="11.3" cy="26.25" r="0.88" fill="#ffffff"/>
+  <circle cx="14.65" cy="18.65" r="0.88" fill="#ffffff"/>
+  <circle cx="21.15" cy="14.75" r="0.88" fill="#ffffff"/>
+  <circle cx="21.65" cy="22.65" r="0.88" fill="#ffffff"/>
+</svg>

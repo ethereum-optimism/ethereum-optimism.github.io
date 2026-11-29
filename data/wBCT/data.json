@@ -1,0 +1,14 @@
+{
+  "name": "Wrapped BlocTag",
+  "symbol": "wBCT",
+  "decimals": 18,
+  "description": "Wrapped BlocTag (wBCT) is the official 1:1 cross-chain ERC-20 representation of native BlocTag (BCT) on Base Mainnet.",
+  "website": "https://bloctag.space",
+  "twitter": "@bloctag",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0xCa6152Ae0E785F90ED65cd706B386E5B83D0EB28"
+    }
+  }
+}
