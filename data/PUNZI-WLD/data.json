@@ -1,0 +1,13 @@
+{
+  "name": "PUNZI",
+  "symbol": "PUNZI-WLD",
+  "decimals": 18,
+  "description": "PUNZI-WLD is one of the 64 PUNZI WARS markets: a bonding-curve token on Optimism that takes WLD as collateral. Buying mints new tokens on its supply curve; selling to the contract pays out from its own treasury and burns the tokens sold. Ownerless and immutable, with its source verified. A game and an on-chain experiment, not an investment. punzi.xyz",
+  "website": "https://punzi.xyz/chain/wld/",
+  "nobridge": true,
+  "tokens": {
+    "optimism": {
+      "address": "0x5e2659344981790C5A6a108351256B18cFbADA55"
+    }
+  }
+}
