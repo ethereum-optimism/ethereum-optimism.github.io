@@ -1,0 +1,13 @@
+{
+  "name": "PUNZI",
+  "symbol": "PUNZI-AERO",
+  "decimals": 18,
+  "description": "PUNZI-AERO is one of the 64 PUNZI WARS markets: a bonding-curve token on Base that takes AERO as collateral. Buying mints new tokens on its supply curve; selling to the contract pays out from its own treasury and burns the tokens sold. Ownerless and immutable, with its source verified. A game and an on-chain experiment, not an investment. punzi.xyz",
+  "website": "https://punzi.xyz/chain/aero/",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x328D6ce28ad4dC22D0cFF44b28aF7f5d02BADA55"
+    }
+  }
+}
