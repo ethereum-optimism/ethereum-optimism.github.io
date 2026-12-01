@@ -1,0 +1,13 @@
+{
+  "name": "PUNZI",
+  "symbol": "PUNZI-cbBTC",
+  "decimals": 18,
+  "description": "PUNZI-cbBTC is one of the 64 PUNZI WARS markets: a bonding-curve token on Base that takes cbBTC as collateral. Buying mints new tokens on its supply curve; selling to the contract pays out from its own treasury and burns the tokens sold. Ownerless and immutable, with its source verified. A game and an on-chain experiment, not an investment. punzi.xyz",
+  "website": "https://punzi.xyz/chain/cbbtc/",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x3875464d3A9d463Cef515EE24E97f6Bff3BADa55"
+    }
+  }
+}
