@@ -1,0 +1,13 @@
+{
+  "name": "PUNZI",
+  "symbol": "PUNZI-VIRTUAL",
+  "decimals": 18,
+  "description": "PUNZI-VIRTUAL is one of the 64 PUNZI WARS markets: a bonding-curve token on Base that takes VIRTUAL as collateral. Buying mints new tokens on its supply curve; selling to the contract pays out from its own treasury and burns the tokens sold. Ownerless and immutable, with its source verified. A game and an on-chain experiment, not an investment. punzi.xyz",
+  "website": "https://punzi.xyz/chain/virtual/",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x4191Ca6d34eFaE00c7CA8f85A366C7B5F2baDA55"
+    }
+  }
+}
