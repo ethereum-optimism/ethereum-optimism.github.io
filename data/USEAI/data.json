@@ -1,0 +1,14 @@
+{
+  "name": "USEAI",
+  "symbol": "USEAI",
+  "decimals": 18,
+  "description": "USEAI is a fixed-supply ERC-20 token on Base with EIP-2612 permit. The full supply of 1,000,000,000 tokens was minted once at deployment; the contract has no owner, mint, fee or pause functions. It is associated with USEAI, an AI compute router that exposes one OpenAI-compatible endpoint for decentralized and serverless AI compute.",
+  "website": "https://useai.cloudcomputerai.com",
+  "twitter": "TODO_X_HANDLE",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x2EDB53D4bd96C89f36d48bDDE5a95b98468389E3"
+    }
+  }
+}
