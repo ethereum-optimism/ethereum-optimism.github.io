@@ -1,0 +1,16 @@
+{
+  "name": "KharYsma Coins",
+  "symbol": "KHACN",
+  "decimals": 18,
+  "description": "KharYsma Coins (KHACN) is a fixed-supply ERC-20 (10,000,000) issued on Ethereum and available on Base, where it trades on Uniswap V4, Uniswap V3 and Aerodrome.",
+  "website": "https://startarcoins.com",
+  "nobridge": true,
+  "tokens": {
+    "ethereum": {
+      "address": "0x11c1b94294A7967092F747434dEE4876EcA5fD53"
+    },
+    "base": {
+      "address": "0xA4Fd4e032C43de2c0EfDDCe2ec4E27b6FAbBBBab"
+    }
+  }
+}
