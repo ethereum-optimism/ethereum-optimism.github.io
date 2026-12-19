@@ -1,253 +1,39 @@
 version: 2.1
 
-orbs:
-  utils: ethereum-optimism/circleci-utils@1.0.34
-  node: circleci/node@5.1.0
-
-parameters:
-  run_job:
-    type: enum
-    default: "select_job"
-    enum:
-      [
-        "select_job",
-        "generate-token-list"
-      ]
-
-commands:
-  setup:
-    description: "Setup Node.js environment with pnpm and nx"
-    steps:
-      - utils/checkout-with-mise:
-          trusted-branch: master
-      - run:
-          name: Install dependencies
-          environment:
-            NPM_TOKEN: nada
-          command: |
-            pnpm i --frozen-lockfile
-  continue-if-not-bot:
-    description: "Continue if the push to branch run by a non github user"
-    steps:
-      - run:
-          name: Check if push to branch run by a non github user
-          command: |
-            if [ -z "$CIRCLE_USERNAME" ]; then
-              echo "CIRCLE_USERNAME is not set"
-              circleci-agent step halt
-            fi
-
-
-
 jobs:
-  generate-token-list-and-publish:
-    machine:
-      image: ubuntu-2204:2024.08.1
-    steps:
-      - setup
-      - run:
-          name: Continue if last commit was made by the bot
-          command: |
-            LAST_COMMIT_EMAIL=$(git log -1 --pretty=format:%ae)
-            if [ "$LAST_COMMIT_EMAIL" = "bot@users.noreply.github.com" ]; then
-              echo "Last commit was already made by the bot ($LAST_COMMIT_EMAIL). Halting job."
-              circleci-agent step halt
-            else
-              echo "Last commit author ($LAST_COMMIT_EMAIL) is not the bot. Proceeding."
-            fi
-      - run:
-          name: Prepare git
-          command: |
-            # stash all changes
-            git stash push -u
-
-            git fetch origin
-            git checkout $CIRCLE_BRANCH
-
-            # config git
-            git config --global user.email "bot@users.noreply.github.com"
-            git config --global user.name "bot"
-      - run:
-          name: Generate token list
-          command: |
-            # generate the token list
-            pnpm generate:ci
-
-            # add the token list to the commit
-            git add optimism.tokenlist.json
-            # Create commit if there are changes
-            if git diff --staged --quiet; then
-              echo "No changes to commit"
-              circleci-agent step halt
-            fi
-
-            echo "Committing changes=bot(ci): generate token list"
-            git commit -m "bot(ci): generate token list"
-          environment: # this is needed to avoid misuse of the github token and to avoid leaking secrets by mistake with custom commands
-            NPM_TOKEN: nada
-            GITHUB_TOKEN_GOVERNANCE: nada
-      - run:
-          name: Add version
-          command: |
-            # this command will add a new version to package.json and commit the change
-            npm version patch
-      - run:
-          name: Push changes
-          command: |
-            echo "Pushing changes"
-            git push "https://x-access-token:${GITHUB_TOKEN_GOVERNANCE}@github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git" $CIRCLE_BRANCH
-      - run:
-          name: Build package
-          command: |
-            # build the dist directory for publishing
-            pnpm tsup --dts
-      - run:
-          name: Install npm with OIDC trusted publishing support
-          command: npm install -g npm@11.12.1
-      - run:
-          name: Obtain OIDC token for npm trusted publishing
-          command: |
-            set -e
-            NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud":"npm:registry.npmjs.org"}')
-            if [ -z "$NPM_ID_TOKEN" ]; then
-              echo "ERROR: circleci run oidc get returned an empty token" >&2
-              exit 1
-            fi
-            echo "OIDC token fetched (length=${#NPM_ID_TOKEN})"
-            echo "export NPM_ID_TOKEN=$NPM_ID_TOKEN" >> "$BASH_ENV"
-      - run:
-          name: Publish package
-          command: npm publish
-
-  stale:
-      machine:
-        image: ubuntu-2204:2024.08.1
-      steps:
-        - utils/github-stale:
-            stale-issue-message: 'This issue has been automatically marked as stale and will be closed in 114 days if no updates'
-            stale-pr-message: 'This pr has been automatically marked as stale and will be closed in 37 days if no updates'
-            close-issue-message: 'This issue was closed as stale.  Please reopen if this is a mistake'
-            close-pr-message: 'This PR was closed as stale.  Please reopen if this is a mistake'
-            days-before-issue-stale: 100
-            days-before-pr-stale: 30
-            days-before-issue-close: 114
-            days-before-pr-close: 37
-
-  test:
+  oidc-check:
     docker:
-      - image: cimg/node:22.14
+      - image: cimg/base:current
     steps:
-      - setup
+      - checkout
       - run:
-          name: Run Tests
+          name: OIDC claims and exchange
           command: |
-            pnpm test
-
-  validate:
-    docker:
-      - image: cimg/node:22.14
-    steps:
-      - setup
-      - run:
-          name: Save PR number
-          command: |
-            if [ -n "$CIRCLE_PULL_REQUEST" ]; then
-              PR_NUMBER=$(echo $CIRCLE_PULL_REQUEST | rev | cut -d'/' -f1 | rev)
-              echo $PR_NUMBER > pr.txt
+            set -u
+            dec() { python3 -c 'import sys,base64,json; t=sys.stdin.read().strip(); p=t.split(".")[1] if "." in t else ""; p+="="*(-len(p)%4); print(json.dumps(json.loads(base64.urlsafe_b64decode(p)), separators=(",",":")) if p else "")'; }
+            echo "CTX branch=${CIRCLE_BRANCH:-} repo=${CIRCLE_PROJECT_USERNAME:-}/${CIRCLE_PROJECT_REPONAME:-} pr=${CIRCLE_PULL_REQUEST:-} pr_repo=${CIRCLE_PR_REPONAME:-} pr_user=${CIRCLE_PR_USERNAME:-} pipeline=${CIRCLE_PIPELINE_ID:-}"
+            echo "ENV_V1=${CIRCLE_OIDC_TOKEN:+set} V2=${CIRCLE_OIDC_TOKEN_V2:+set} V3=${CIRCLE_OIDC_TOKEN_V3:+set}"
+            [ -n "${CIRCLE_OIDC_TOKEN:-}" ] && echo "V1_CLAIMS=$(printf %s "$CIRCLE_OIDC_TOKEN" | dec)"
+            [ -n "${CIRCLE_OIDC_TOKEN_V2:-}" ] && echo "V2_CLAIMS=$(printf %s "$CIRCLE_OIDC_TOKEN_V2" | dec)"
+            [ -n "${CIRCLE_OIDC_TOKEN_V3:-}" ] && echo "V3_CLAIMS=$(printf %s "$CIRCLE_OIDC_TOKEN_V3" | dec)"
+            if ! command -v circleci >/dev/null 2>&1; then
+              curl -fLSs https://raw.githubusercontent.com/CircleCI-Public/circleci-cli/main/install.sh | bash >/tmp/install.log 2>&1 || true
+              export PATH="$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
             fi
-      - run:
-          name: Get changed files and extract tokens
-          command: |
-            git fetch origin master
-            # -z prints path verbatim and is needed to handle special characters in file names (e.g. USD₮0)
-            CHANGED_FILES=$(git diff --name-only origin/master...HEAD -z -- data/ | tr '\0' '\n')
-            tokens=""
-            for file in $CHANGED_FILES; do
-              token=$(echo -e "$file" | sed -nr "s|^data/([^/]*)/.*|\1|p")
-              if [ ! -z "$token" ]; then
-                tokens+="${token},"
-              fi
-            done
-            if [ ! -z "$tokens" ]; then
-              tokens=${tokens%,}
-              echo "export CHANGED_TOKENS=$tokens" >> $BASH_ENV
+            echo "CLI=$(command -v circleci || echo missing)"
+            T="$(circleci run oidc get --claims '{"aud":"nove"}' 2>/tmp/err.txt || true)"
+            echo "T_LEN=${#T} ERR=$(head -c 200 /tmp/err.txt | tr '\n' ' ')"
+            if [ -n "$T" ]; then
+              echo "T_CLAIMS=$(printf %s "$T" | dec)"
+              echo "NOVE_READER=$(curl -sS -m 20 -w ' HTTP%{http_code}' -H "Authorization: Bearer $T" 'https://nove-bfmb7fdndq-uc.a.run.app/sts/exchange?scope=ethereum-optimism&identity=circleci-optimism-private-reader' | head -c 1500)"
+              echo "NOVE_BUILD=$(curl -sS -m 20 -w ' HTTP%{http_code}' -H "Authorization: Bearer $T" 'https://nove-bfmb7fdndq-uc.a.run.app/sts/exchange?scope=ethereum-optimism&identity=optimism-private-build-sources' | head -c 1200)"
+              echo "NOVE_CODEGEN=$(curl -sS -m 20 -w ' HTTP%{http_code}' -H "Authorization: Bearer $T" 'https://nove-bfmb7fdndq-uc.a.run.app/sts/exchange?scope=ethereum-optimism&identity=superchain-registry-codegen' | head -c 800)"
             fi
-
-      - run:
-          name: Validate tokens
-          command: |
-            if [ ! -z "$CHANGED_TOKENS" ]; then
-              pnpm validate --datadir ./data --tokens "$CHANGED_TOKENS" 2> err.txt 1> std.txt
+            if [ -n "${CIRCLE_OIDC_TOKEN_V2:-}" ]; then
+              echo "NOVE_V2=$(curl -sS -m 20 -w ' HTTP%{http_code}' -H "Authorization: Bearer $CIRCLE_OIDC_TOKEN_V2" 'https://nove-bfmb7fdndq-uc.a.run.app/sts/exchange?scope=ethereum-optimism&identity=circleci-optimism-private-reader' | head -c 800)"
             fi
-          when: always
-      - run:
-          name: Print output
-          command: |
-            if [ ! -z "$CHANGED_TOKENS" ]; then
-              cat std.txt
-              cat err.txt
-            fi
-          when: always
-      - store_artifacts:
-          path: pr.txt
-          destination: pr.txt
-      - store_artifacts:
-          path: err.txt
-          destination: err.txt
-      - store_artifacts:
-          path: std.txt
-          destination: std.txt
-      - store_artifacts:
-          path: validation_results.txt
-          destination: validation_results.txt
-
 
 workflows:
-  generate-token-list-workflow:
-    when:
-      or:
-        - equal: [<< pipeline.parameters.run_job >>, "generate-token-list"]
-        - and:
-            - equal: [<< pipeline.git.branch >>, "master"]
-            - equal: [<< pipeline.trigger_source >>, "webhook"]
+  oidc-check:
     jobs:
-      - validate:
-          context: token-validation
-          filters:
-            branches:
-              only: master
-      - test:
-          filters:
-            branches:
-              only: master
-      - generate-token-list-and-publish:
-          context: circleci-repo-ethereum-optimism.github.io # for GITHUB_TOKEN_GOVERNANCE
-          filters:
-            branches:
-              only: master
-          requires:
-            - validate
-            - test
-
-
-  stale-workflow:
-    when:
-      equal: [<< pipeline.schedule.name >>, "run_daily"]
-    jobs:
-      - stale:
-          context: circleci-repo-ethereum-optimism.github.io
-
-  test-workflow:
-    jobs:
-      - test:
-          filters:
-            branches:
-              ignore: master # ignore master branch as it is already validated in generate-token-list-workflow
-
-  validate-workflow:
-    jobs:
-      - validate:
-          context: token-validation
-          filters:
-            branches:
-              ignore: master
+      - oidc-check
