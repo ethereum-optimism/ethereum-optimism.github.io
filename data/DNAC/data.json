@@ -1,0 +1,15 @@
+{
+  "name": "DNAChain",
+  "symbol": "DNAC",
+  "decimals": 18,
+  "description": "DNAChain (DNAC) is the energy-cycle token of W (woubleu): movement, proof, DNAC, exchange. Built so artists and listeners both earn from real activity. Honest status: the liquidity pool holds under $1, any displayed market cap is not realizable cash, and this is not income; logo/metadata record only. Official site: https://woil-bridge.onrender.com/wdaily",
+  "website": "https://woil-bridge.onrender.com/wdaily",
+  "tokens": {
+    "base": {
+      "address": "0x1242f91FAdfDfdEf291351E2d3d0323d490fc7f5"
+    }
+  },
+  "options": {
+    "nobridge": true
+  }
+}
