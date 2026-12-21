@@ -1,0 +1,15 @@
+{
+  "name": "WOIL Energy Oil",
+  "symbol": "WOIL",
+  "decimals": 18,
+  "description": "WOIL is value from real attention and physical energy movement: movement, proof, WOIL, exchange. Built by W (woubleu) so artists and listeners both earn from real activity. No market, liquidity or price yet; not for sale. Official site: https://woil-bridge.onrender.com/wdaily",
+  "website": "https://woil-bridge.onrender.com/wdaily",
+  "tokens": {
+    "base": {
+      "address": "0x56E4a74A515bFBf7ad6F865989c2DFf41171Dc61"
+    }
+  },
+  "options": {
+    "nobridge": true
+  }
+}
