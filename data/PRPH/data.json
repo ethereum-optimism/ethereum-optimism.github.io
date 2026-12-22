@@ -1,0 +1,13 @@
+{
+  "name": "Paraphernalia V2",
+  "symbol": "PRPH",
+  "decimals": 18,
+  "description": "PRPH is the reward token for Paraphernalia V2 on Base. It can be earned by staking or burning revealed NFTs and spent on new mints.",
+  "website": "https://prphnft.com/",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x413a2951Db553315a6dc08C7cAEDC3569e4030b5"
+    }
+  }
+}
