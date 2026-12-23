@@ -1,0 +1,14 @@
+{
+  "name": "Motif",
+  "symbol": "MOTIF",
+  "decimals": 18,
+  "description": "MOTIF is the token of Motif, a token launchpad on Ink built on Uniswap v4. Native to Ink, not bridged.",
+  "website": "https://motifs.fun",
+  "twitter": "@motifsdotfun",
+  "nobridge": true,
+  "tokens": {
+    "ink": {
+      "address": "0x31081213DA2FA822c2918b114ef5Fe902cf56cbE"
+    }
+  }
+}
