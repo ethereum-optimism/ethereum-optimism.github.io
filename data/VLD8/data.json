@@ -1,0 +1,14 @@
+{
+  "name": "Valid8",
+  "symbol": "VLD8",
+  "decimals": 18,
+  "description": "Valid8 is the live trust layer and pre-payment circuit breaker for Base AI agents. $VLD8 is the non-custodial utility key used for production throughput and priority monitoring. The token is a Mint Club V2 bonding-curve ERC-20 on Base.",
+  "website": "https://valid8tion.xyz",
+  "twitter": "@Valid8base",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0xB0056eD040Fe446e9800ef24fF0eaa13aD6261a2"
+    }
+  }
+}
