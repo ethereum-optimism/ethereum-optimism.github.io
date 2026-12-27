@@ -1,0 +1,15 @@
+{
+  "name": "KEMET",
+  "symbol": "KEMET",
+  "decimals": 18,
+  "description": "KEMET is the fixed-supply ERC-20 token of the KemetForge ecosystem. All 21,000,000 tokens were issued once, on Ethereum. KEMET on Base is backed one-to-one by KEMET locked in the official Base bridge.",
+  "website": "https://kemetforge.com/kemet/",
+  "tokens": {
+    "ethereum": {
+      "address": "0x1cb5e60222de7eae9EE2Da5777A5307EC7C97C0B"
+    },
+    "base": {
+      "address": "0x3ed13777961e4942dAce8860F36F140CB58F2a98"
+    }
+  }
+}
