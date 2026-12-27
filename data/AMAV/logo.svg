@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512" fill="none" role="img" aria-label="AMAV emblem: white mountain delta, amber sunset sun, mint water horizon, inside a dark obsidian circle">
+  <title>AMAV</title>
+  <!-- Dark obsidian circular badge. Corners outside the circle are transparent. -->
+  <circle cx="256" cy="256" r="246.4" fill="#0A0B0E"/>
+  <!-- Subtle slate outer ring -->
+  <circle cx="256" cy="256" r="236.4" fill="none" stroke="#22252D" stroke-width="10"/>
+  <!-- White mountain delta: open base, returning from the left foot and opening before the right foot -->
+  <polygon fill="#F7FAFD" points="255.60,96.08 411.90,366.80 375.20,366.80 339.84,330.56 255.60,184.96 170.24,332.96 295.20,332.96 325.20,366.80 99.30,366.80"/>
+  <!-- Amber sunset sun -->
+  <circle cx="255.52" cy="240.08" r="20.6" fill="#FFAE0C"/>
+  <!-- Mint water horizon, slightly rounded ends -->
+  <rect x="204.00" y="291.60" width="101.60" height="23.20" rx="3.60" ry="3.60" fill="#2FDFC9"/>
+</svg>
