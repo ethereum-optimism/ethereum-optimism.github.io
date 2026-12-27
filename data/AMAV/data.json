@@ -1,0 +1,16 @@
+{
+  "name": "AMAV",
+  "symbol": "AMAV",
+  "decimals": 18,
+  "description": "AMAV is an immutable, fixed-supply (20,000) ERC-20 utility access key token on Base Mainnet with 0% tax, renounced ownership, and no mint, pause, or blacklist functions.",
+  "website": "https://anonmav.com/amav",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x11A2d42B6E006cA26B118Ba41d0C8005C6907c69",
+      "overrides": {
+        "name": "AMAV"
+      }
+    }
+  }
+}
