@@ -1,0 +1,13 @@
+{
+  "name": "ERIDUM",
+  "symbol": "ERID",
+  "decimals": 18,
+  "description": "Fixed-supply digital asset research project on Base.",
+  "website": "https://bessaworld.com/en/eridum/",
+  "nobridge": true,
+  "tokens": {
+    "base": {
+      "address": "0x34a1Ab4759A7BA81311558b502D4812FE3cFa735"
+    }
+  }
+}
