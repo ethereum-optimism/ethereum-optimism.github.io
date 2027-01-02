@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="36" fill="#090A0F"/>
+  <defs>
+    <linearGradient id="tcx-favicon-gold" x1="18" y1="14" x2="182" y2="186" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5C451"/>
+      <stop offset="0.48" stop-color="#D9A536"/>
+      <stop offset="1" stop-color="#C8921E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="86" stroke="url(#tcx-favicon-gold)" stroke-width="8"/>
+  <circle cx="100" cy="100" r="79.5" stroke="#F5C451" stroke-opacity="0.28" stroke-width="1.4"/>
+  <g fill="url(#tcx-favicon-gold)">
+    <path d="M46 48h30l24 32 24-32h30l-8 12h-12L108 96l30 40 8 14h-18l-8-12-20-26-20 26-8 12H54l8-14 30-40L58 60H46V48Z"/>
+    <path d="M54 150l16-14 8 8-14 14H50l4-8Z"/>
+    <path d="M78 64h8l14 18 14-18h8L100 90 78 64Z"/>
+    <path d="M78 138l12-16 6 5-11 15H78Z"/>
+    <path d="M110 127l6-5 12 16h-8l-10-11Z"/>
+  </g>
+  <path d="M70 60h10l20 26 20-26h10L100 98 70 60Z" fill="#090A0F"/>
+  <path d="M70 142l18-24 7 6-16 22H70v-4Z" fill="#090A0F"/>
+  <path d="M113 124l7-6 18 24h-10l-15-18Z" fill="#090A0F"/>
+  <path d="M100 93.2 106.4 100 100 106.8 93.6 100Z" fill="#090A0F"/>
+</svg>

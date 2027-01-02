@@ -1,0 +1,16 @@
+{
+  "name": "Trade Coin Exchange",
+  "symbol": "TDCX",
+  "decimals": 18,
+  "description": "TDCX is the utility token of TradeCoinX, a non-custodial multi-chain swap platform. TDCX on Base is bridged from Ethereum through the official Base standard bridge, with every Base token backed by TDCX locked on Ethereum. The total supply is capped at 25,000,000 TDCX.",
+  "website": "https://tradecoinx.com",
+  "twitter": "@tradecoinx",
+  "tokens": {
+    "ethereum": {
+      "address": "0x8648F07c8e367f4C71F63A523Bb222c397FaA196"
+    },
+    "base": {
+      "address": "0x365f7748aec0ddf800793f1cf86fDBe095f02966"
+    }
+  }
+}
